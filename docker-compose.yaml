@@ -1,0 +1,42 @@
+# ---------------------------------------------------
+# Compose file to build and run a Minecraft
+# server container defined by the local Dockerfile.
+# ---------------------------------------------------
+version: '3'   # Uses Compose specification v3—widely supported.
+
+services:
+  # -------------------------------------------------
+  # Single service: the actual Minecraft server.
+  # -------------------------------------------------
+  mc-server:
+    # Build the image from the Dockerfile in the current directory (.)
+    build: .
+    
+    # -------------------------------------------------
+    # Publish the container's port 25565 to the host
+    # so players can connect.  Syntax: "host:container"
+    # -------------------------------------------------
+    ports:
+      - "25565:25565"
+    
+    # -------------------------------------------------
+    # Mount a host directory to persist world data
+    # and configs.
+    # -------------------------------------------------
+    volumes:
+      - ./data:/minecraft/world
+    
+    # -------------------------------------------------
+    # Runtime environment variables.  We set EULA=TRUE
+    # so the server starts without manual intervention.
+    # Use all-caps TRUE/false because Mojang’s check is
+    # case-insensitive, but consistency never hurts.
+    # -------------------------------------------------
+    environment:
+      EULA: "TRUE"
+    
+    # -------------------------------------------------
+    # Auto-restart unless you explicitly stop or remove
+    # the container.  Good for production hosting.
+    # -------------------------------------------------
+    restart: unless-stopped
