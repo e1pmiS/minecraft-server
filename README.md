@@ -39,7 +39,6 @@ A lightweight, reproducible Docker + Docker Compose setup for running a **vanil
 | Docker                                                          |  20.x CE / EE   | with BuildKit recommended                                                                    |
 | Docker Compose                                                  |  v2.5+          | uses `docker compose` CLI                                                                    |
 | Minecraft server JAR                                            | 1.20+           | place in project root as \`minecraft\_server.jar    # Official server binary (not committed) |
-| ├── .dockerignore           # Excludes data/ from build context |                 |                                                                                              |
 
 ---
 
